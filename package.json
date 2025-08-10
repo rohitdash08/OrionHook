@@ -1,0 +1,10 @@
+{
+  "name": "token-2022-hook-amm",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["relayer", "sdk", "app"],
+  "scripts": {
+    "bootstrap": "npm install -w relayer -w sdk -w app",
+    "build": "npm run build -w sdk && npm run build -w relayer && npm run build -w app"
+  }
+}

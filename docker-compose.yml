@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  anchor:
+    image: ghcr.io/coral-xyz/anchor:0.30.1
+    init: true
+    working_dir: /work/rust/anchor
+    volumes:
+      - ./:/work:rw
+      # Cache cargo/registry and target between runs to speed up builds
+      - cargo-registry:/root/.cargo/registry
+      - cargo-git:/root/.cargo/git
+      - anchor-target:/work/rust/anchor/target
+    environment:
+      - RUST_BACKTRACE=1
+      - RUST_LOG=info
+      - ANCHOR_WALLET=/root/.config/solana/id.json
+      - ANCHOR_PROVIDER_URL=http://localhost:8899
+    entrypoint: ["bash", "-lc"]
+    command: ["chmod +x /work/scripts/anchor_docker.sh && /work/scripts/anchor_docker.sh"]
+    tty: true
+
+volumes:
+  cargo-registry: {}
+  cargo-git: {}
+  anchor-target: {}

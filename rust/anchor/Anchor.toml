@@ -1,0 +1,17 @@
+[programs.localnet]
+relayer_verifier = "2xSVnjHq2Ari2eGGnEKpSwZg23znCU8Y1oBYL82ruCPk"
+whitelist_hook   = "6bPRnLaCGpRkeHWyk4cSboWUevR9WiKw1dGLWYhLaaFq"
+
+[registry]
+url = "https://anchor.projectserum.com"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+# Run Rust client tests for the relayer_verifier crate
+test = "cargo test -p relayer_verifier -- --nocapture"
+
+[toolchain]
+anchor_version = "0.30.1"
